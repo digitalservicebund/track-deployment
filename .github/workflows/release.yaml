@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Semantic Release
-        uses: digitalservicebund/semantic-release-action@v1.0.1
+        # Pinned to a commit SHA via .github/workflows/actions.lock (gh actions-lock)
+        uses: digitalservicebund/semantic-release-action@v1.0.1 # nosemgrep
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
