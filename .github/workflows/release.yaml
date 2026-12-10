@@ -16,6 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Semantic Release
-        uses: digitalservicebund/semantic-release-action@v1.0.1
+        uses: digitalservicebund/semantic-release-action@v1.0.1 # nosemgrep: github-actions-mutable-action-tag -- actions.lock is not recognized by the pinning rule yet
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
