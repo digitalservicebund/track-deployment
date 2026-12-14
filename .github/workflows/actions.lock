@@ -5,6 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/release.yaml':
         - 'digitalservicebund/semantic-release-action@v1.0.1'
+    '.github/workflows/security.yaml': []
 dependencies:
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
         ref: 'v7.0.1'

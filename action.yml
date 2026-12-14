@@ -1,5 +1,5 @@
 name: Track Deploy
-description: "Track deployment related metrics. Requires curl to run."
+description: "Track deployment related metrics."
 
 inputs:
   project:
@@ -20,8 +20,22 @@ runs:
   steps:
     - name: Report deployment
       shell: bash
+      env:
+        PROJECT: ${{ inputs.project }}
+        ENVIRONMENT: ${{ inputs.environment }}
+        METRICS_DEPLOYMENT_WEBHOOK_URL: ${{ inputs.metrics_deployment_webhook_url }}
+        METRICS_WEBHOOK_TOKEN: ${{ inputs.metrics_webhook_token }}
+        DEPLOYMENT_SHA: ${{ github.sha }}
+        DEPLOYMENT_REPOSITORY: ${{ github.repository }}
+        DEPLOYMENT_RUN_ID: ${{ github.run_id }}
       run: |
-        status_code=$(curl -o /dev/null -s -w "%{http_code}\n" -X POST -H "Authorization: Token ${{ inputs.metrics_webhook_token }}" -H "Content-Type: application/json" -d '{"project":"${{ inputs.project }}","version_identifier":"${{ github.sha }}","environment":"${{ inputs.environment }}","link":"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"}' ${{ inputs.metrics_deployment_webhook_url }})
+        payload=$(jq -n \
+          --arg project "$PROJECT" \
+          --arg version_identifier "$DEPLOYMENT_SHA" \
+          --arg environment "$ENVIRONMENT" \
+          --arg link "https://github.com/$DEPLOYMENT_REPOSITORY/actions/runs/$DEPLOYMENT_RUN_ID" \
+          '{project: $project, version_identifier: $version_identifier, environment: $environment, link: $link}')
+        status_code=$(curl -o /dev/null -sS -w "%{http_code}\n" -X POST -H "Authorization: Token $METRICS_WEBHOOK_TOKEN" -H "Content-Type: application/json" -d "$payload" -- "$METRICS_DEPLOYMENT_WEBHOOK_URL")
         if [[ "$status_code" -ne 200 ]] && [[ "$status_code" -ne 201 ]] ; then
           exit 1;
         fi
