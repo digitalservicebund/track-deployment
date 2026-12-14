@@ -16,7 +16,7 @@ jobs:
     with:
       devguard-api-url: ${{ vars.DEVGUARD_API_URL }}
       devguard-web-ui: ${{ vars.DEVGUARD_WEB_UI }}
-      devguard-asset-name: ${{ vars.DEVGUARD_ASSET_NAME }}
+      devguard-asset-name: digitalservice/projects/platform/assets/track-deployment
     secrets:
       devguard-token: ${{ secrets.DEVGUARD_TOKEN }}
 
@@ -25,6 +25,6 @@ jobs:
     with:
       devguard-api-url: ${{ vars.DEVGUARD_API_URL }}
       devguard-web-ui: ${{ vars.DEVGUARD_WEB_UI }}
-      devguard-asset-name: ${{ vars.DEVGUARD_ASSET_NAME }}
+      devguard-asset-name: digitalservice/projects/platform/assets/track-deployment
     secrets:
       devguard-token: ${{ secrets.DEVGUARD_TOKEN }}
